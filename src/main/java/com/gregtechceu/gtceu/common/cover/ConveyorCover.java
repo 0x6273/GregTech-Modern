@@ -19,6 +19,7 @@ import com.gregtechceu.gtceu.api.transfer.item.ItemHandlerDelegate;
 import com.gregtechceu.gtceu.common.blockentity.ItemPipeBlockEntity;
 import com.gregtechceu.gtceu.common.cover.data.DistributionMode;
 import com.gregtechceu.gtceu.common.cover.data.ManualIOMode;
+import com.gregtechceu.gtceu.common.pipelike.item.ItemNetHandler;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import com.gregtechceu.gtceu.utils.ItemStackHashStrategy;
 
@@ -421,10 +422,9 @@ public class ConveyorCover extends CoverBehavior implements IIOCover, IUICover, 
     }
 
     public boolean shouldRespectDistributionMode() {
-        return getDistributionMode() != DistributionMode.INSERT_FIRST &&
-                ((io == IO.IN) ?
+        return ((io == IO.IN) ?
                         (coverHolder.getLevel().getBlockEntity(coverHolder.getPos()) instanceof ItemPipeBlockEntity) :
-                        (getAdjacentItemHandler() instanceof ItemPipeBlockEntity));
+                        (coverHolder.getLevel().getBlockEntity(coverHolder.getPos().relative(attachedSide)) instanceof ItemPipeBlockEntity));
     }
 
     //////////////////////////////////////
@@ -457,6 +457,7 @@ public class ConveyorCover extends CoverBehavior implements IIOCover, IUICover, 
                 .setHoverTooltips(
                         LocalizationUtils.format("cover.conveyor.mode", LocalizationUtils.format(io.tooltip)));
         group.addWidget(ioModeSwitch);
+        group.addWidget(distributionSelector);
 
         group.addWidget(new EnumSelectorWidget<>(146, 107, 20, 20,
                 ManualIOMode.VALUES, manualIOMode, this::setManualIOMode)
